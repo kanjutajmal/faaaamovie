@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>A Message For You</title>
+  <link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Oswald:wght@700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --red: #ff2244;
+      --dark-red: #a50018;
+      --black: #0a0a0a;
+      --white: #f0f0f0;
+      --glow: rgba(255, 34, 68, 0.7);
+    }
+
+    body {
+      background-color: var(--black);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      font-family: 'Oswald', sans-serif;
+    }
+
+    /* Animated background grid */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255, 34, 68, 0.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 34, 68, 0.07) 1px, transparent 1px);
+      background-size: 60px 60px;
+      animation: gridMove 6s linear infinite;
+      z-index: 0;
+    }
+
+    @keyframes gridMove {
+      0%   { background-position: 0 0; }
+      100% { background-position: 60px 60px; }
+    }
+
+    /* Radial vignette */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(ellipse at center, transparent 30%, #0a0a0a 100%);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      user-select: none;
+      padding: 1.5rem;
+      width: 100%;
+      max-width: 100vw;
+    }
+
+    .emoji {
+      font-size: clamp(5rem, 30vw, 14rem);
+      line-height: 1;
+      display: block;
+      animation: fingerBounce 1.4s ease-in-out infinite, popIn 0.6s cubic-bezier(0.22, 1.8, 0.36, 1) both;
+      filter: drop-shadow(0 0 30px var(--glow));
+      cursor: pointer;
+      transition: transform 0.1s;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .emoji:hover {
+      animation: fingerShake 0.4s ease-in-out, fingerBounce 1.4s ease-in-out infinite 0.4s;
+      filter: drop-shadow(0 0 60px var(--glow));
+    }
+
+    @keyframes fingerBounce {
+      0%, 100% { transform: translateY(0) rotate(-3deg); }
+      50%       { transform: translateY(-18px) rotate(3deg); }
+    }
+
+    @keyframes fingerShake {
+      0%   { transform: rotate(0deg); }
+      20%  { transform: rotate(-15deg); }
+      40%  { transform: rotate(15deg); }
+      60%  { transform: rotate(-10deg); }
+      80%  { transform: rotate(10deg); }
+      100% { transform: rotate(0deg); }
+    }
+
+    @keyframes popIn {
+      0%   { opacity: 0; transform: scale(0.2) rotate(-20deg); }
+      100% { opacity: 1; transform: scale(1) rotate(0deg); }
+    }
+
+    .message {
+      font-family: 'Black Ops One', cursive;
+      font-size: clamp(2.8rem, 18vw, 9rem);
+      letter-spacing: 0.05em;
+      line-height: 1;
+      margin-top: 0.2em;
+      background: linear-gradient(135deg, #ff2244 0%, #ff6a00 50%, #ff2244 100%);
+      background-size: 200% 200%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: gradientShift 3s ease infinite, slideUp 0.8s cubic-bezier(0.22, 1.4, 0.36, 1) 0.3s both;
+      text-shadow: none;
+      position: relative;
+      word-break: break-word;
+    }
+
+    /* Glow layer behind text */
+    .message::after {
+      content: attr(data-text);
+      position: absolute;
+      inset: 0;
+      font-family: 'Black Ops One', cursive;
+      font-size: inherit;
+      letter-spacing: inherit;
+      -webkit-text-fill-color: transparent;
+      background: linear-gradient(135deg, #ff2244, #ff6a00);
+      -webkit-background-clip: text;
+      background-clip: text;
+      filter: blur(20px) brightness(1.5);
+      opacity: 0.5;
+      z-index: -1;
+    }
+
+    @keyframes gradientShift {
+      0%   { background-position: 0% 50%; }
+      50%  { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes slideUp {
+      0%   { opacity: 0; transform: translateY(60px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .sub {
+      margin-top: 1.2em;
+      font-size: clamp(0.7rem, 3.5vw, 1.4rem);
+      letter-spacing: clamp(0.1em, 1.5vw, 0.3em);
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.25);
+      animation: fadeIn 1.2s ease 0.8s both;
+      padding: 0 0.5rem;
+    }
+
+    .credit {
+      margin-top: 1.8em;
+      font-size: clamp(0.75rem, 3vw, 1rem);
+      letter-spacing: 0.2em;
+      color: var(--red);
+      opacity: 0.6;
+      text-transform: lowercase;
+      font-family: 'Oswald', sans-serif;
+      font-weight: 700;
+      text-shadow: 0 0 10px var(--glow);
+      animation: fadeIn 1.5s ease 1.2s both;
+      transition: opacity 0.3s;
+    }
+
+    .credit:hover {
+      opacity: 1;
+      text-shadow: 0 0 20px var(--glow);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    /* Floating particles */
+    .particles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .particle {
+      position: absolute;
+      bottom: -20px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--red);
+      opacity: 0;
+      animation: floatUp var(--dur) ease-in var(--delay) infinite;
+    }
+
+    @keyframes floatUp {
+      0%   { opacity: 0;   transform: translateY(0)   scale(1); }
+      10%  { opacity: 0.8; }
+      90%  { opacity: 0.2; }
+      100% { opacity: 0;   transform: translateY(-110vh) scale(0); }
+    }
+
+    /* ── Mobile responsive tweaks ── */
+    @media (max-width: 480px) {
+      body::before {
+        background-size: 40px 40px;
+      }
+
+      .container {
+        padding: 2rem 1rem;
+      }
+
+      @keyframes fingerBounce {
+        0%, 100% { transform: translateY(0) rotate(-2deg); }
+        50%       { transform: translateY(-10px) rotate(2deg); }
+      }
+    }
+
+    @media (max-width: 360px) {
+      .message {
+        font-size: clamp(2.2rem, 20vw, 4rem);
+      }
+    }
+
+    /* Prevent layout overflow on any device */
+    html, body {
+      overflow-x: hidden;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Particles -->
+  <div class="particles" id="particles"></div>
+
+  <div class="container">
+    <span class="emoji" id="finger">🖕</span>
+    <div class="message" data-text="FUCK YOU">FUCK YOU</div>
+    <p class="sub">— have a wonderful day —</p>
+    <p class="credit">by acid69</p>
+  </div>
+
+  <script>
+    // Fewer particles on mobile for performance
+    const isMobile = window.innerWidth <= 600;
+    const particleCount = isMobile ? 18 : 40;
+
+    // Generate floating particles
+    const container = document.getElementById('particles');
+    for (let i = 0; i < particleCount; i++) {
+      const p = document.createElement('div');
+      p.className = 'particle';
+      const size = Math.random() * (isMobile ? 5 : 8) + 3;
+      p.style.cssText = `
+        left: ${Math.random() * 100}%;
+        width: ${size}px;
+        height: ${size}px;
+        --dur: ${Math.random() * 8 + 5}s;
+        --delay: ${Math.random() * 8}s;
+        background: hsl(${Math.random() > 0.5 ? 350 : 20}, 100%, 55%);
+      `;
+      container.appendChild(p);
+    }
+
+    // Touch-friendly tap flash for mobile
+    document.getElementById('finger').addEventListener('touchstart', () => {
+      document.getElementById('finger').style.filter = 'drop-shadow(0 0 60px rgba(255,34,68,0.9))';
+      setTimeout(() => {
+        document.getElementById('finger').style.filter = '';
+      }, 300);
+    }, { passive: true });
+
+    // Click the finger for extra attitude
+    document.getElementById('finger').addEventListener('click', () => {
+      const colors = ['#ff2244','#ff6a00','#ffcc00'];
+      const burst = document.createElement('div');
+      burst.style.cssText = `
+        position:fixed; top:50%; left:50%;
+        transform:translate(-50%,-50%);
+        font-family:'Black Ops One',cursive;
+        font-size:clamp(1.5rem,5vw,3rem);
+        color:${colors[Math.floor(Math.random()*colors.length)]};
+        pointer-events:none; z-index:999;
+        animation:burstFade 0.8s ease forwards;
+        white-space:nowrap;
+      `;
+      const msgs = ['YEAH!', 'ABSOLUTELY!', '100%!', 'NO REGRETS!', 'DEAL WITH IT!'];
+      burst.textContent = msgs[Math.floor(Math.random() * msgs.length)];
+      document.body.appendChild(burst);
+      setTimeout(() => burst.remove(), 800);
+    });
+  </script>
+
+  <style>
+    @keyframes burstFade {
+      0%   { opacity: 1; transform: translate(-50%, -50%) scale(0.5); }
+      50%  { opacity: 1; transform: translate(-50%, -80%) scale(1.2); }
+      100% { opacity: 0; transform: translate(-50%, -120%) scale(1); }
+    }
+  </style>
+</body>
+</html>
